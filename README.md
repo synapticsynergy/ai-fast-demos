@@ -24,7 +24,7 @@ Fast AI/ML exploration, prototyping, and demo setup (Work in Progress)
 
 - Python 3.11.10 or higher
 - Pip 24.2 or higher
-- Poetry 1.8.3 or higher
+- uv 0.7.13 or higher
 - AWS (For deployment)
 
 ## Development
@@ -47,20 +47,31 @@ OPENAI_API_KEY=you_know_the_drill
 From within the root directory:
 
 ```
-poetry install
+uv sync
 ```
 
 To create an ipykernel associated with this projects virtual env:
+activate your venv
 ```
-poetry run python -m ipykernel install --user --name="gm_$(basename $(pwd))" --display-name="gm_$(basename $(pwd))"
+source ./.venv/bin/activate
+```
+create ipykernel
+```
+uv run python -m ipykernel install --user --name="gm_$(basename $(pwd))" --display-name="gm_$(basename $(pwd))"
 ```
 
 ### Defining and Running Experiments
 
 From within the root directory:
 
+You may need to explicitly trust the notebooks to save them. Run the following:
 ```
-poetry run jupyter lab
+uv run jupyter trust experiments/*.ipynb
+uv run jupyter trust experiments/observations/*.ipynb
+```
+
+```
+uv run jupyter lab
 ```
 
 **Research Summary**
@@ -74,12 +85,12 @@ Then in a subdirectory `/experiments/observations` I run my Exploratory Data Ana
 For development, I'm storing base ui templates in a folder titled `streamlit`. To serve locally, run the following command on the UI you want to serve
 Example:
 ```
-poetry run streamlit run ./streamlit/text/simple_chat_app.py
+uv run streamlit run ./streamlit/text/simple_chat_app.py
 ```
 
 Other options include:
-1. `poetry run streamlit run ./streamlit/text/fastapi_chat_app.py`
-1. `poetry run streamlit run ./streamlit/image/image_classify_app.py`
+1. `uv run streamlit run ./streamlit/text/fastapi_chat_app.py`
+1. `uv run streamlit run ./streamlit/image/image_classify_app.py`
 
 **Note**
 When it comes time to deploy streamlit, if you use their cloudhosting option, they expect filename and folder structure in a specific way. This workflow is on the roadmap to be defined.
@@ -89,7 +100,7 @@ When it comes time to deploy streamlit, if you use their cloudhosting option, th
 From within the root directory:
 
 ```
-poetry run fastapi dev app/main.py
+uv run fastapi dev app/main.py
 ```
 
 
@@ -98,7 +109,7 @@ poetry run fastapi dev app/main.py
 From within the root directory:
 
 ```
-poetry run pytest tests
+uv run pytest tests
 ```
 
 ### Code Formatting
